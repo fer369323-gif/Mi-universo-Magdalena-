@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Magdalena</title>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; height: 100vh; display: flex; justify-content: center; align-items: center; font-family: 'Arial', sans-serif; perspective: 1000px; }
+        
+        /* Efecto de estrellas de fondo */
+        #stars { position: absolute; width: 100%; height: 100%; background: radial-gradient(circle at center, #1b0a1b 0%, #000 80%); z-index: -1; }
+
+        /* Contenedor del túnel */
+        .scene { position: relative; width: 100vw; height: 100vh; transform-style: preserve-3d; }
+
+        /* Estilo de los nombres y tulipanes */
+        .floating-text {
+            position: absolute;
+            color: #ff85a2;
+            white-space: nowrap;
+            font-weight: bold;
+            text-shadow: 0 0 15px #ff1493;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes tunnel {
+            0% { transform: translate3d(0,0,-1500px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translate3d(var(--x), var(--y), 500px) rotate(20deg); opacity: 0; }
+        }
+
+        .main-message {
+            z-index: 100;
+            text-align: center;
+            color: white;
+            background: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 50px;
+            border: 2px solid #ff1493;
+            box-shadow: 0 0 20px #ff1493;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body onclick="startApp()">
+    <div id="stars"></div>
+    <div class="scene" id="scene"></div>
+
+    <div class="main-message" id="msg">
+        <h1 style="margin:0; font-size: 2em;">Para Magdalena ❤️</h1>
+        <p style="margin:5px 0 0 0;">Toca para empezar la magia 🎵</p>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/04/And-So-It-Begins-Inspired-By-Arrival.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+        const words = ['🌷', 'Magdalena', 'Mi hermosa', 'Chula preciosa', 'Muy bonita', '🌷', 'Eres mi vida', '💖', 'Preciosa', '🌷', 'Mi niña'];
+        
+        function startApp() {
+            document.getElementById('musica').play();
+            document.getElementById('msg').style.opacity = '0';
+            setTimeout(() => { document.getElementById('msg').style.display = 'none'; }, 500);
+            
+            setInterval(createElement, 200);
+        }
+
+        function createElement() {
+            const scene = document.getElementById('scene');
+            const el = document.createElement('div');
+            el.className = 'floating-text';
+            el.innerHTML = words[Math.floor(Math.random() * words.length)];
+            
+            // Posiciones aleatorias para el efecto túnel
+            const x = (Math.random() - 0.5) * 2000;
+            const y = (Math.random() - 0.5) * 2000;
+            el.style.setProperty('--x', `${x}px`);
+            el.style.setProperty('--y', `${y}px`);
+            el.style.left = '50%';
+            el.style.top = '50%';
+            
+            const size = Math.random() * 20 + 20;
+            el.style.fontSize = `${size}px`;
+            
+            const duration = Math.random() * 4 + 4;
+            el.style.animation = `tunnel ${duration}s linear forwards`;
+            
+            scene.appendChild(el);
+            setTimeout(() => { el.remove(); }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
